@@ -64,7 +64,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="flex min-h-full flex-col font-sans">
         <header className="border-b border-line bg-header text-foreground">
-          <nav className="mx-auto flex max-w-5xl items-center gap-6 px-6 py-4 text-sm">
+          <nav className="mx-auto flex max-w-7xl items-center gap-4 px-4 py-3 text-sm sm:px-6">
             <Link
               href="/"
               className="flex items-center gap-2 font-semibold tracking-tight"
@@ -72,14 +72,23 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <span className="grid h-7 w-7 place-items-center rounded gold-brushed text-xs font-bold">
                 BIC
               </span>
-              Black Innovation Collective
+              <span className="hidden sm:inline">Black Innovation Collective</span>
             </Link>
+            <form action="/search" className="hidden flex-1 md:block md:max-w-md">
+              <input
+                name="q"
+                type="search"
+                placeholder="Search resources, posts and people…"
+                aria-label="Search"
+                className="input bg-background/60"
+              />
+            </form>
             <Suspense fallback={<div className="ml-auto" />}>
               <UserNav />
             </Suspense>
           </nav>
         </header>
-        <main className="mx-auto w-full max-w-5xl flex-1 px-6 py-10">
+        <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6">
           <Suspense fallback={<p className="text-sm text-muted">Loading…</p>}>
             {children}
           </Suspense>
