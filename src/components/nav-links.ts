@@ -4,6 +4,7 @@ export const MAIN_LINKS: NavLink[] = [
   { href: "/", label: "Home", icon: "⌂" },
   { href: "/resources", label: "Resources", icon: "◆", soon: true },
   { href: "/community", label: "Community board", icon: "◎", soon: true },
+  { href: "/research", label: "Research hub", icon: "✦" },
   { href: "/blog", label: "Blog", icon: "✎", soon: true },
   { href: "/projects", label: "Projects", icon: "▣", soon: true },
   { href: "/members", label: "Members", icon: "◉", soon: true },
