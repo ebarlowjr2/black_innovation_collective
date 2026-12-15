@@ -1,0 +1,61 @@
+/*
+ * DESIGN TOKENS: the one place to change the site's colors.
+ *
+ * Palette: charcoal + deep teal/sapphire + brushed gold, in a 60-30-10 balance.
+ *   60%  charcoal   page background
+ *   30%  deep teal  header, cards, forms, standard buttons
+ *   10%  gold       main calls to action, highlights, links
+ *
+ * Change a hex value here and it updates everywhere. Each token is also a
+ * Tailwind color (see @theme below): --card is used as bg-card, border-card,
+ * text-card, and so on.
+ *
+ * Keep text readable: aim for a contrast ratio of at least 4.5:1 between text
+ * colors (foreground, muted, accent) and the surfaces they sit on.
+ */
+:root {
+  /* 60%: charcoal base */
+  --background: #1e2226; /* page background */
+  --foreground: #edeae4; /* main text */
+  --muted: #a3b5ba; /* secondary text */
+
+  /* 30%: deep teal / sapphire */
+  --card: #123a44; /* cards, panels, forms */
+  --header: #0c2e37; /* top bar, deep panels */
+  --line: #24525d; /* borders and dividers */
+  --teal: #17707f; /* standard buttons */
+  --teal-strong: #1d8697; /* standard button hover */
+
+  /* 10%: brushed gold */
+  --accent: #c9a54e; /* gold: highlights, links, labels */
+  --accent-strong: #ddbd6e; /* lighter gold for small text and hovers */
+  --gold-light: #e2c47c; /* brushed gold gradient, light end */
+  --gold-dark: #a9873a; /* brushed gold gradient, dark end */
+  --ink: #1e2226; /* text placed on gold */
+
+  /* Status messages */
+  --danger: #f2a7a7;
+  --danger-bg: rgb(239 68 68 / 0.15);
+  --success: #9fe3c4;
+  --success-bg: rgb(16 185 129 / 0.15);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-card: var(--card);
+  --color-header: var(--header);
+  --color-teal: var(--teal);
+  --color-teal-strong: var(--teal-strong);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-ink: var(--ink);
+  --color-danger: var(--danger);
+  --color-success: var(--success);
+
+  /* FONTS: the font files are chosen in src/app/fonts.ts */
+  --font-sans: var(--font-body);
+  --font-mono: var(--font-code);
+}

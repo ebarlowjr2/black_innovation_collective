@@ -15,7 +15,7 @@ export default async function Dashboard({ searchParams }: PageProps<"/dashboard"
   return (
     <div className="space-y-8">
       {denied && (
-        <p className="rounded-md border border-accent/30 bg-accent/10 p-3 text-sm text-accent-strong">
+        <p className="alert-notice">
           Your role doesn&apos;t include access to that page.
         </p>
       )}

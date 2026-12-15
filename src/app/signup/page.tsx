@@ -13,7 +13,7 @@ export default async function SignupPage({ searchParams }: PageProps<"/signup">)
         <h1 className="text-2xl font-bold">Join the collective</h1>
         <p className="mt-1 text-sm text-muted">Membership is invite-only for now.</p>
       </div>
-      {get("error") && <p className="rounded-md border border-red-400/30 bg-red-500/15 p-3 text-sm text-red-200">{get("error")}</p>}
+      {get("error") && <p className="alert-error">{get("error")}</p>}
       <form action={signUp} className="card space-y-4">
         <div>
           <label className="label" htmlFor="invite_code">Invite code</label>

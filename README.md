@@ -33,6 +33,28 @@ Supabase API directly. Role changes and invites are written to an audit log.
 The **first account** created becomes the admin, with no invite needed. Every
 account after that needs a valid invite code.
 
+## Design system: colors and fonts
+
+Everything visual is driven from three files, so most restyling never touches page code.
+
+| What | File | Notes |
+| --- | --- | --- |
+| Colors | `src/styles/tokens.css` | Every color is a CSS variable with a comment. Change a hex value and it updates site-wide. |
+| Fonts | `src/app/fonts.ts` | Swap the Google Font import; keep the `variable` names. |
+| Buttons, cards, inputs, alerts | `src/styles/components.css` | Shared classes like `btn-accent`, `btn-primary`, `btn-ghost`, `card`, `input`, `alert-error`. |
+
+The palette is charcoal, deep teal and brushed gold in a 60-30-10 balance:
+
+- **60% charcoal** (`--background`, `--foreground`, `--muted`): page background and text.
+- **30% deep teal** (`--card`, `--header`, `--line`, `--teal`): header, cards, forms and standard buttons.
+- **10% brushed gold** (`--accent`, `--accent-strong`, `--gold-light`, `--gold-dark`): main calls to action, highlights and links.
+
+Each token is also a Tailwind color, so in components you write `bg-card`,
+`text-muted`, `border-line`, `text-accent` and so on. Please use these names
+rather than raw hex values or Tailwind's built-in palette (like `bg-blue-500`),
+so the theme stays in one place. When changing colors, keep text contrast at
+4.5:1 or higher against the surface behind it.
+
 ## Local setup
 
 ```bash
