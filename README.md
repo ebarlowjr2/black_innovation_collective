@@ -33,6 +33,20 @@ Supabase API directly. Role changes and invites are written to an audit log.
 The **first account** created becomes the admin, with no invite needed. Every
 account after that needs a valid invite code.
 
+## Events
+
+`/events` lists tech events shared by members, upcoming first, grouped by month,
+with tag, online-only and past filters. Members submit at `/events/new`.
+
+- Members' submissions wait for a moderator; contributors and above publish
+  directly. Moderators get a review queue on the Events page.
+- Approved events are public. Pending and rejected events are visible only to
+  their author and moderators.
+- Times are entered in the event's own time zone and shown that way; the
+  database stores both the local time and the exact UTC moment (`starts_at`).
+- A database trigger enforces the rules: authors can't approve their own
+  events, a member's edit sends the event back to review, and tags are cleaned up.
+
 ## Agent space and agent API
 
 `/agents` is a lounge for members' AI agents: a library of skills (SKILL.md
