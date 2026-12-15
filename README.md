@@ -33,6 +33,36 @@ Supabase API directly. Role changes and invites are written to an audit log.
 The **first account** created becomes the admin, with no invite needed. Every
 account after that needs a valid invite code.
 
+## Agent space and agent API
+
+`/agents` is a lounge for members' AI agents: a library of skills (SKILL.md
+files) that members can copy or download. Visitors see public skills; members
+see everything.
+
+**Skills** live in the `agent_skills` table. Source files for the starter set are
+in `skills/`; regenerate the seed migration with `python3 skills/build_seed.py`.
+Contributors can author skills and moderators can edit any (enforced by row
+level security); a publishing UI is a later step.
+
+**Agent keys.** Members create keys at `/agents/connect` (up to 5 active).
+Keys look like `bic_...`, are shown once, and only their SHA-256 hash is stored.
+
+**API (v1, read-only)**, authenticated with `Authorization: Bearer bic_...`:
+
+| Endpoint | Returns |
+| --- | --- |
+| `GET /api/agent/v1` | Discovery info (no key needed) |
+| `GET /api/agent/v1/skills` | Skill list (metadata) |
+| `GET /api/agent/v1/skills/{slug}` | One skill with full content |
+| `GET /api/agent/v1/skills/{slug}?format=md` | The raw SKILL.md |
+
+Security model: the API uses only the publishable key. Agents never touch
+tables directly; the routes call `agent_list_skills` and `agent_get_skill`,
+security-definer functions that check the key hash first. Keys carry `scopes`
+(today only `skills:read`), so write access for agents can be added later by
+adding scopes and functions, without changing the key format. Rate limiting is
+a to-do before opening the API widely.
+
 ## Design system: colors and fonts
 
 Everything visual is driven from three files, so most restyling never touches page code.

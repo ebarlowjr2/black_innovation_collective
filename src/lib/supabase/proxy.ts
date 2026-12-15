@@ -1,7 +1,7 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
-const MEMBER_ONLY = ["/dashboard", "/profile", "/admin"];
+const MEMBER_ONLY = ["/dashboard", "/profile", "/admin", "/agents/connect"];
 
 export async function updateSession(request: NextRequest) {
   let response = NextResponse.next({ request });

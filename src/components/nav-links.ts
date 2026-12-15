@@ -8,6 +8,7 @@ export const MAIN_LINKS: NavLink[] = [
   { href: "/blog", label: "Blog", icon: "✎", soon: true },
   { href: "/projects", label: "Projects", icon: "▣", soon: true },
   { href: "/members", label: "Members", icon: "◉", soon: true },
+  { href: "/agents", label: "Agent space", icon: "◈" },
 ];
 
 export const ABOUT_LINKS: NavLink[] = [
