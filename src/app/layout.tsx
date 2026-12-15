@@ -1,0 +1,93 @@
+import type { Metadata } from "next";
+import { Geist, Geist_Mono } from "next/font/google";
+import Link from "next/link";
+import { Suspense } from "react";
+import { getCurrentProfile, atLeast } from "@/lib/auth";
+import { signOut } from "@/app/auth/actions";
+import "./globals.css";
+
+const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
+  subsets: ["latin"],
+});
+
+export const metadata: Metadata = {
+  title: {
+    default: "Black Innovation Collective",
+    template: "%s · Black Innovation Collective",
+  },
+  description:
+    "A community of Black tech innovators and founders sharing resources, ideas and projects.",
+};
+
+async function UserNav() {
+  const profile = await getCurrentProfile();
+  return (
+    <div className="ml-auto flex items-center gap-5">
+      {profile ? (
+        <>
+          <Link href="/dashboard" className="hover:text-accent">
+            Dashboard
+          </Link>
+          {atLeast(profile.role, "moderator") && (
+            <Link href="/admin" className="hover:text-accent">
+              Admin
+            </Link>
+          )}
+          <Link href="/profile" className="hover:text-accent">
+            @{profile.username}
+          </Link>
+          <form action={signOut}>
+            <button className="text-white/70 hover:text-white">Sign out</button>
+          </form>
+        </>
+      ) : (
+        <>
+          <Link href="/login" className="hover:text-accent">
+            Sign in
+          </Link>
+          <Link href="/signup" className="btn-accent">
+            Join with invite
+          </Link>
+        </>
+      )}
+    </div>
+  );
+}
+
+export default function RootLayout({ children }: LayoutProps<"/">) {
+  return (
+    <html
+      lang="en"
+      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+    >
+      <body className="flex min-h-full flex-col font-sans">
+        <header className="bg-ink text-white">
+          <nav className="mx-auto flex max-w-5xl items-center gap-6 px-6 py-4 text-sm">
+            <Link
+              href="/"
+              className="flex items-center gap-2 font-semibold tracking-tight"
+            >
+              <span className="grid h-7 w-7 place-items-center rounded bg-accent text-xs font-bold text-ink">
+                BIC
+              </span>
+              Black Innovation Collective
+            </Link>
+            <Suspense fallback={<div className="ml-auto" />}>
+              <UserNav />
+            </Suspense>
+          </nav>
+        </header>
+        <main className="mx-auto w-full max-w-5xl flex-1 px-6 py-10">
+          <Suspense fallback={<p className="text-sm text-muted">Loading…</p>}>
+            {children}
+          </Suspense>
+        </main>
+        <footer className="border-t border-line py-6 text-center text-xs text-muted">
+          Black Innovation Collective · Built by and for our community
+        </footer>
+      </body>
+    </html>
+  );
+}
