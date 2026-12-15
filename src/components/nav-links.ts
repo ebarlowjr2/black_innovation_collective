@@ -2,7 +2,7 @@ export type NavLink = { href: string; label: string; icon: string; soon?: boolea
 
 export const MAIN_LINKS: NavLink[] = [
   { href: "/", label: "Home", icon: "⌂" },
-  { href: "/resources", label: "Resources", icon: "◆", soon: true },
+  { href: "/resources", label: "Resources", icon: "◆" },
   { href: "/community", label: "Community board", icon: "◎", soon: true },
   { href: "/research", label: "Research hub", icon: "✦" },
   { href: "/blog", label: "Blog", icon: "✎", soon: true },
