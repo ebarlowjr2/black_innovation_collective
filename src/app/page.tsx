@@ -24,7 +24,8 @@ export default async function Home() {
   const profile = await getCurrentProfile();
   return (
     <div className="space-y-14">
-      <section className="space-y-5 pt-6">
+      <section className="relative isolate space-y-5 overflow-hidden rounded-2xl border border-line bg-gradient-to-br from-card via-header to-background px-8 py-12">
+        <div aria-hidden className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 -z-10 rounded-full bg-teal/30 blur-3xl" />
         <p className="text-sm font-semibold uppercase tracking-widest text-accent-strong">
           Build together. Rise together.
         </p>
@@ -37,10 +38,10 @@ export default async function Home() {
         </p>
         <div className="flex gap-3">
           {profile ? (
-            <Link href="/dashboard" className="btn-primary">Go to your dashboard</Link>
+            <Link href="/dashboard" className="btn-accent">Go to your dashboard</Link>
           ) : (
             <>
-              <Link href="/signup" className="btn-primary">Join with an invite</Link>
+              <Link href="/signup" className="btn-accent">Join with an invite</Link>
               <Link href="/login" className="btn-ghost">Sign in</Link>
             </>
           )}
@@ -49,7 +50,7 @@ export default async function Home() {
 
       <section className="grid gap-4 sm:grid-cols-2">
         {PILLARS.map((p) => (
-          <div key={p.title} className="card">
+          <div key={p.title} className="card border-l-2 border-l-accent">
             <h2 className="font-semibold">{p.title}</h2>
             <p className="mt-2 text-sm text-muted">{p.body}</p>
           </div>

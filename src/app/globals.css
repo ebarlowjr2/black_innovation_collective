@@ -1,14 +1,20 @@
 @import "tailwindcss";
 
 :root {
-  --background: #faf8f4;
-  --foreground: #16140f;
-  --muted: #6b665c;
-  --line: #e4dfd4;
-  --card: #ffffff;
-  --accent: #c8891a;
-  --accent-strong: #a66f0f;
-  --ink: #16140f;
+  /* 60%: charcoal base */
+  --background: #1e2226;
+  --foreground: #edeae4;
+  --muted: #a3b5ba;
+  /* 30%: deep teal / sapphire surfaces */
+  --card: #123a44;
+  --header: #0c2e37;
+  --line: #24525d;
+  --teal: #17707f;
+  --teal-strong: #1d8697;
+  /* 10%: brushed gold accent */
+  --accent: #c9a54e;
+  --accent-strong: #ddbd6e;
+  --ink: #1e2226;
 }
 
 @theme inline {
@@ -17,6 +23,9 @@
   --color-muted: var(--muted);
   --color-line: var(--line);
   --color-card: var(--card);
+  --color-header: var(--header);
+  --color-teal: var(--teal);
+  --color-teal-strong: var(--teal-strong);
   --color-accent: var(--accent);
   --color-accent-strong: var(--accent-strong);
   --color-ink: var(--ink);
@@ -29,17 +38,25 @@ body {
   color: var(--foreground);
 }
 
+/* Brushed gold: a soft metallic gradient with a faint grain */
+@utility gold-brushed {
+  background-image:
+    repeating-linear-gradient(90deg, rgb(255 255 255 / 0.05) 0 1px, transparent 1px 3px),
+    linear-gradient(135deg, #e2c47c 0%, #c9a54e 45%, #a9873a 100%);
+  color: var(--ink);
+}
+
 @utility btn-primary {
-  @apply inline-flex items-center justify-center rounded-md px-4 py-2 text-sm font-medium transition-colors disabled:opacity-50 bg-ink text-white hover:bg-black;
+  @apply inline-flex items-center justify-center rounded-md px-4 py-2 text-sm font-medium transition disabled:opacity-50 bg-teal text-white hover:bg-teal-strong;
 }
 @utility btn-accent {
-  @apply inline-flex items-center justify-center rounded-md px-4 py-2 text-sm font-medium transition-colors disabled:opacity-50 bg-accent text-ink hover:bg-accent-strong hover:text-white;
+  @apply inline-flex items-center justify-center rounded-md px-4 py-2 text-sm font-medium transition disabled:opacity-50 gold-brushed font-semibold shadow-sm hover:brightness-110;
 }
 @utility btn-ghost {
-  @apply inline-flex items-center justify-center rounded-md px-4 py-2 text-sm font-medium transition-colors disabled:opacity-50 border border-line bg-card hover:bg-background;
+  @apply inline-flex items-center justify-center rounded-md px-4 py-2 text-sm font-medium transition disabled:opacity-50 border border-line bg-transparent text-foreground hover:border-teal-strong hover:bg-card;
 }
 @utility input {
-  @apply w-full rounded-md border border-line bg-card px-3 py-2 text-sm outline-none focus:border-accent focus:ring-2 focus:ring-accent/30;
+  @apply w-full rounded-md border border-line bg-background px-3 py-2 text-sm text-foreground placeholder:text-muted/70 outline-none focus:border-accent focus:ring-2 focus:ring-accent/30;
 }
 @utility label {
   @apply mb-1 block text-sm font-medium;

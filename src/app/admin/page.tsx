@@ -53,7 +53,7 @@ export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
   return (
     <div className="space-y-10">
       <h1 className="text-3xl font-bold">Admin</h1>
-      {typeof error === "string" && <p className="rounded-md bg-red-50 p-3 text-sm text-red-700">{error}</p>}
+      {typeof error === "string" && <p className="rounded-md border border-red-400/30 bg-red-500/15 p-3 text-sm text-red-200">{error}</p>}
 
       <section className="space-y-4">
         <h2 className="text-xl font-semibold">Invites</h2>
@@ -99,7 +99,7 @@ export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
                       {status === "Active" && (
                         <form action={revokeInvite}>
                           <input type="hidden" name="code" value={i.code} />
-                          <button className="text-red-700 hover:underline">Revoke</button>
+                          <button className="text-red-300 hover:underline">Revoke</button>
                         </form>
                       )}
                     </td>

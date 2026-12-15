@@ -39,7 +39,7 @@ async function UserNav() {
             @{profile.username}
           </Link>
           <form action={signOut}>
-            <button className="text-white/70 hover:text-white">Sign out</button>
+            <button className="text-muted hover:text-foreground">Sign out</button>
           </form>
         </>
       ) : (
@@ -63,13 +63,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col font-sans">
-        <header className="bg-ink text-white">
+        <header className="border-b border-line bg-header text-foreground">
           <nav className="mx-auto flex max-w-5xl items-center gap-6 px-6 py-4 text-sm">
             <Link
               href="/"
               className="flex items-center gap-2 font-semibold tracking-tight"
             >
-              <span className="grid h-7 w-7 place-items-center rounded bg-accent text-xs font-bold text-ink">
+              <span className="grid h-7 w-7 place-items-center rounded gold-brushed text-xs font-bold">
                 BIC
               </span>
               Black Innovation Collective

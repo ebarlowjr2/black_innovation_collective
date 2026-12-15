@@ -11,7 +11,7 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
   return (
     <div className="mx-auto max-w-sm space-y-6">
       <h1 className="text-2xl font-bold">Sign in</h1>
-      {error && <p className="rounded-md bg-red-50 p-3 text-sm text-red-700">{error}</p>}
+      {error && <p className="rounded-md border border-red-400/30 bg-red-500/15 p-3 text-sm text-red-200">{error}</p>}
       <form action={signIn} className="card space-y-4">
         <input type="hidden" name="next" value={next} />
         <div>

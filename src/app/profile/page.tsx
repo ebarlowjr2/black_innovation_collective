@@ -10,8 +10,8 @@ export default async function ProfilePage({ searchParams }: PageProps<"/profile"
   return (
     <div className="mx-auto max-w-lg space-y-6">
       <h1 className="text-2xl font-bold">Your profile</h1>
-      {typeof error === "string" && <p className="rounded-md bg-red-50 p-3 text-sm text-red-700">{error}</p>}
-      {saved && <p className="rounded-md bg-green-50 p-3 text-sm text-green-800">Saved.</p>}
+      {typeof error === "string" && <p className="rounded-md border border-red-400/30 bg-red-500/15 p-3 text-sm text-red-200">{error}</p>}
+      {saved && <p className="rounded-md border border-emerald-400/30 bg-emerald-500/15 p-3 text-sm text-emerald-200">Saved.</p>}
       <form action={updateProfile} className="card space-y-4">
         <div>
           <label className="label" htmlFor="display_name">Name</label>
