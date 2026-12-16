@@ -95,6 +95,11 @@ Code layout, so new auth methods and limits slot in cleanly:
 
 ## Design system: colors and fonts
 
+**Logo.** The full logo is `public/brand/bic-logo.png` (from the GitHub org) and
+the square BIC mark is `public/brand/bic-mark.png`. The favicon and home-screen
+icon are `src/app/icon.png` and `src/app/apple-icon.png`; replace those files to
+change them.
+
 Everything visual is driven from three files, so most restyling never touches page code.
 
 | What | File | Notes |

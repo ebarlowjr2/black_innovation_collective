@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
 import { getCurrentProfile, atLeast } from "@/lib/auth";
@@ -64,9 +65,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               href="/"
               className="flex items-center gap-2 font-semibold tracking-tight"
             >
-              <span className="grid h-7 w-7 place-items-center rounded gold-brushed text-xs font-bold">
-                BIC
-              </span>
+              <Image
+                src="/brand/bic-mark.png"
+                alt=""
+                width={32}
+                height={32}
+                priority
+                className="h-8 w-8 rounded-md ring-1 ring-accent/40"
+              />
               <span className="hidden sm:inline">Black Innovation Collective</span>
             </Link>
             <form action="/search" className="hidden flex-1 md:block md:max-w-md">

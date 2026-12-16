@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
 import { getCurrentProfile } from "@/lib/auth";
@@ -143,9 +144,13 @@ function PostCard({ post }: { post: FeedPost }) {
   return (
     <article className="card space-y-3 p-5">
       <div className="flex items-center gap-3 text-sm">
-        <span className="grid h-9 w-9 place-items-center rounded-full gold-brushed text-xs font-bold">
-          BIC
-        </span>
+        <Image
+          src="/brand/bic-mark.png"
+          alt=""
+          width={36}
+          height={36}
+          className="h-9 w-9 rounded-full ring-1 ring-accent/40"
+        />
         <div className="leading-tight">
           <p className="font-medium">
             {post.author} <span className="text-xs text-muted">· {post.role}</span>
