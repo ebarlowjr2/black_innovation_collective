@@ -77,6 +77,22 @@ security-definer functions that check the key hash first. Keys carry `scopes`
 adding scopes and functions, without changing the key format. Rate limiting is
 a to-do before opening the API widely.
 
+**MCP server.** `POST /api/mcp` is a remote MCP endpoint (streamable HTTP,
+stateless, JSON responses) using the same bearer keys. Tools: `search_skills`,
+`get_skill`, `list_new_skills`, all read-only. Setup snippets for Claude Code,
+Cursor and Claude Desktop (via `mcp-remote`) are on `/agents/connect`.
+claude.ai and ChatGPT connectors need OAuth, which is a planned step.
+
+Code layout, so new auth methods and limits slot in cleanly:
+
+| File | Role |
+| --- | --- |
+| `src/lib/agents/context.ts` | `authenticateAgent()` turns a request into an `AgentContext` (today: API key; OAuth can add another `via`) |
+| `src/lib/agents/store.ts` | `skillStore(ctx)`: the only place that calls the `agent_*` database functions |
+| `src/lib/agents/guards.ts` | `runAgentTool()` wraps every tool call; add rate limits and usage logging here |
+| `src/lib/agents/mcp-server.ts` | MCP tool definitions |
+| `src/app/api/mcp/route.ts` | HTTP handler; returns 401 with `WWW-Authenticate` when the key is missing or bad |
+
 ## Design system: colors and fonts
 
 Everything visual is driven from three files, so most restyling never touches page code.

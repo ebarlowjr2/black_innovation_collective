@@ -13,6 +13,7 @@ export function GET(request: Request) {
       get_skill: `${base}/skills/{slug}`,
       get_skill_markdown: `${base}/skills/{slug}?format=md`,
     },
+    mcp: new URL("/api/mcp", request.url).toString(),
     start_here: `${base}/skills/bic-community-guide`,
   });
 }

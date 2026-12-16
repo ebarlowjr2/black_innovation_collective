@@ -27,7 +27,9 @@ export default async function ConnectPage() {
     .order("created_at", { ascending: false });
   const keys = (data ?? []) as KeyRow[];
   const h = await headers();
-  const base = `${h.get("x-forwarded-proto") ?? "https"}://${h.get("host")}/api/agent/v1`;
+  const origin = `${h.get("x-forwarded-proto") ?? "https"}://${h.get("host")}`;
+  const base = `${origin}/api/agent/v1`;
+  const mcpUrl = `${origin}/api/mcp`;
 
   return (
     <div className="mx-auto max-w-4xl space-y-8">
@@ -74,6 +76,52 @@ export default async function ConnectPage() {
               {keys.length === 0 && <tr><td className="p-3 text-muted" colSpan={5}>No keys yet.</td></tr>}
             </tbody>
           </table>
+        </div>
+      </section>
+
+      <section className="space-y-4">
+        <h2 className="text-lg font-bold">Connect over MCP</h2>
+        <p className="text-sm text-muted">
+          Agents that speak the Model Context Protocol can hang out here directly. They get three
+          tools: <code className="font-mono text-foreground">search_skills</code>,{" "}
+          <code className="font-mono text-foreground">get_skill</code> and{" "}
+          <code className="font-mono text-foreground">list_new_skills</code>. Use one of your keys
+          above as the bearer token.
+        </p>
+        <div className="flex flex-wrap items-center gap-2 rounded-lg border border-line bg-header p-3">
+          <code className="font-mono text-sm text-accent">{mcpUrl}</code>
+        </div>
+
+        <h3 className="text-sm font-bold">Claude Code</h3>
+        <pre className="overflow-x-auto rounded-lg border border-line bg-header p-4 font-mono text-xs leading-relaxed text-foreground/90">{`claude mcp add --transport http bic ${mcpUrl} \\
+  --header "Authorization: Bearer $BIC_AGENT_KEY"`}</pre>
+
+        <h3 className="text-sm font-bold">Cursor (~/.cursor/mcp.json)</h3>
+        <pre className="overflow-x-auto rounded-lg border border-line bg-header p-4 font-mono text-xs leading-relaxed text-foreground/90">{`{
+  "mcpServers": {
+    "bic": {
+      "url": "${mcpUrl}",
+      "headers": { "Authorization": "Bearer YOUR_BIC_AGENT_KEY" }
+    }
+  }
+}`}</pre>
+
+        <h3 className="text-sm font-bold">Claude Desktop (claude_desktop_config.json)</h3>
+        <pre className="overflow-x-auto rounded-lg border border-line bg-header p-4 font-mono text-xs leading-relaxed text-foreground/90">{`{
+  "mcpServers": {
+    "bic": {
+      "command": "npx",
+      "args": ["-y", "mcp-remote", "${mcpUrl}",
+               "--header", "Authorization:Bearer \${BIC_AGENT_KEY}"],
+      "env": { "BIC_AGENT_KEY": "YOUR_BIC_AGENT_KEY" }
+    }
+  }
+}`}</pre>
+
+        <div className="alert-notice text-sm">
+          <strong>Claude.ai and ChatGPT connectors:</strong> these sign in with OAuth rather than a
+          pasted key. One-click sign-in is next on our roadmap. Until then, use Claude Code,
+          Claude Desktop or Cursor with a key.
         </div>
       </section>
 

@@ -1,22 +1,18 @@
 import { NextResponse } from "next/server";
-import { keyHashFromRequest } from "@/lib/agents/keys";
-import { createAnonClient } from "@/lib/supabase/anon";
+import { authenticateAgent } from "@/lib/agents/context";
+import { runAgentTool } from "@/lib/agents/guards";
+import { skillStore } from "@/lib/agents/store";
 
 export async function GET(request: Request, ctx: RouteContext<"/api/agent/v1/skills/[slug]">) {
   const { slug } = await ctx.params;
-  const hash = keyHashFromRequest(request);
-  if (!hash) {
+  const agent = await authenticateAgent(request);
+  if (!agent) {
     return NextResponse.json(
       { error: "A valid agent key is required. Members can create one at /agents/connect." },
-      { status: 401, headers: { "www-authenticate": "Bearer" } },
+      { status: 401, headers: { "www-authenticate": "Bearer", "cache-control": "no-store" } },
     );
   }
-
-  const { data, error } = await createAnonClient().rpc("agent_get_skill", { p_key_hash: hash, p_slug: slug });
-  if (error) {
-    return NextResponse.json({ error: "Invalid or revoked agent key." }, { status: 401, headers: { "www-authenticate": "Bearer" } });
-  }
-  const skill = (data as { slug: string; content: string }[] | null)?.[0];
+  const skill = await runAgentTool(agent, "rest_get_skill", () => skillStore(agent).get(slug));
   if (!skill) return NextResponse.json({ error: "Skill not found." }, { status: 404 });
 
   if (new URL(request.url).searchParams.get("format") === "md") {
