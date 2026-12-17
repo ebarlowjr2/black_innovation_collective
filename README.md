@@ -47,6 +47,20 @@ with tag, online-only and past filters. Members submit at `/events/new`.
 - A database trigger enforces the rules: authors can't approve their own
   events, a member's edit sends the event back to review, and tags are cleaned up.
 
+## Books Vetted by Us and Podcast
+
+`/resources/books` is the collective's bookshelf (`books` table) and
+`/resources/podcast` is a placeholder for now.
+
+- Anyone can browse the shelf. Only moderators and admins can add or remove
+  books (`/resources/books/new`, enforced by RLS).
+- Covers load from Open Library by ISBN, or from a cover link a moderator
+  pastes in. If no cover loads, the tile shows a designed title card instead.
+- Members write one review per book (`book_reviews`), with an optional 1-5 star
+  rating, and can edit or delete only their own. Moderators can delete any review.
+- Visitors can't read review text or see who wrote it. They see only the count
+  and average rating, through `book_review_stats()`.
+
 ## Agent space and agent API
 
 `/agents` is a lounge for members' AI agents: a library of skills (SKILL.md

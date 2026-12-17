@@ -44,6 +44,40 @@ export default function ResourcesPage() {
         ))}
 
         <Link
+          href="/resources/books"
+          className="group card flex flex-col gap-4 p-6 transition hover:-translate-y-0.5 hover:border-accent"
+        >
+          <div className="flex items-center gap-3">
+            <span className="grid h-11 w-11 place-items-center rounded-lg gold-brushed text-lg" aria-hidden>📚</span>
+            <div>
+              <h2 className="text-lg font-bold group-hover:text-accent-strong">Books Vetted by Us</h2>
+              <p className="text-xs text-muted">Reviewed by members</p>
+            </div>
+          </div>
+          <p className="text-sm text-muted">
+            The reads we stand behind on building, funding and tech&apos;s impact, with honest member reviews.
+          </p>
+          <span className="mt-auto text-sm font-medium text-accent">Browse the shelf →</span>
+        </Link>
+
+        <Link
+          href="/resources/podcast"
+          className="group card flex flex-col gap-4 border-dashed p-6 transition hover:-translate-y-0.5 hover:border-accent"
+        >
+          <div className="flex items-center gap-3">
+            <span className="grid h-11 w-11 place-items-center rounded-lg border border-line text-lg" aria-hidden>🎙</span>
+            <div>
+              <h2 className="text-lg font-bold group-hover:text-accent-strong">Podcast</h2>
+              <p className="text-xs text-muted">Coming soon</p>
+            </div>
+          </div>
+          <p className="text-sm text-muted">
+            Conversations with Black founders, engineers and researchers. Episodes land here once we go on air.
+          </p>
+          <span className="mt-auto text-sm font-medium text-accent">Take a look →</span>
+        </Link>
+
+        <Link
           href="/research"
           className="group card flex flex-col gap-4 border-dashed p-6 transition hover:-translate-y-0.5 hover:border-accent"
         >
