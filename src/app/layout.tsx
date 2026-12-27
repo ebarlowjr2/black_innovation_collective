@@ -4,17 +4,22 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { getCurrentProfile, atLeast } from "@/lib/auth";
 import { signOut } from "@/app/auth/actions";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 import { fontVariables } from "./fonts";
 import "./globals.css";
 
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "Black Innovation Collective",
-    template: "%s · Black Innovation Collective",
+    default: SITE_NAME,
+    template: `%s · ${SITE_NAME}`,
   },
-  description:
-    "A community of Black tech innovators and founders sharing resources, ideas and projects.",
+  description: SITE_DESCRIPTION,
+  // No title here: each page's own title and description fill in its preview.
+  // The preview images come from the opengraph-image.tsx files.
+  openGraph: { type: "website", siteName: SITE_NAME, locale: "en_US" },
+  twitter: { card: "summary_large_image" },
 };
 
 async function UserNav() {
