@@ -62,6 +62,8 @@ with tag, online-only and past filters. Members submit at `/events/new`.
   and average rating, through `book_review_stats()`.
 - Podcasts live in `src/lib/podcasts.ts`. The page sorts categories
   alphabetically; shows keep the order they have in the file.
+  Every card shows the same four links (Apple, Spotify, YouTube, Website); one
+  a show doesn't have is greyed out.
 
 ## Agent space and agent API
 
