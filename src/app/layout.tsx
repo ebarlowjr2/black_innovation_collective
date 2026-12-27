@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
+import { VisitorCounter } from "@/components/visitor-counter";
 import { getCurrentProfile, atLeast } from "@/lib/auth";
 import { signOut } from "@/app/auth/actions";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
@@ -100,7 +101,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </Suspense>
         </main>
         <footer className="border-t border-line py-6 text-center text-xs text-muted">
-          Black Innovation Collective · Built by and for our community
+          <p>Black Innovation Collective · Built by and for our community</p>
+          <p className="mt-2 min-h-4 tabular-nums">
+            <Suspense fallback={null}>
+              <VisitorCounter />
+            </Suspense>
+          </p>
         </footer>
       </body>
     </html>

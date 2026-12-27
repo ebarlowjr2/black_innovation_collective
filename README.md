@@ -134,6 +134,18 @@ rather than raw hex values or Tailwind's built-in palette (like `bg-blue-500`),
 so the theme stays in one place. When changing colors, keep text contrast at
 4.5:1 or higher against the surface behind it.
 
+## Visitor counter
+
+The footer of every page shows how many visitors the site has had and how many
+pages they viewed. `src/components/visitor-counter.tsx` calls `POST /api/visit`
+on each page change, which updates the `site_visitors` table.
+
+- A visitor is one browser, recognized by a random id in the `bic_visitor`
+  cookie (one year). The same person on a phone and a laptop counts twice.
+- Only the random id, first and last visit times and a view count are stored.
+- Only the production site counts. Previews, local development and known bots
+  see the totals without adding to them.
+
 ## Link previews
 
 Shared links show a 1200x630 image. The designs are in `src/lib/social-card.tsx`:
