@@ -134,6 +134,17 @@ rather than raw hex values or Tailwind's built-in palette (like `bg-blue-500`),
 so the theme stays in one place. When changing colors, keep text contrast at
 4.5:1 or higher against the surface behind it.
 
+## Link previews
+
+Shared links show a 1200x630 image. The designs are in `src/lib/social-card.tsx`:
+`siteCard()` (logo, tagline and description) is the default for every page, and
+`titleCard()` shows a page's own title. The site's address, name, tagline and
+description are in `src/lib/site.ts`.
+
+To give blog posts their own card, add `src/app/blog/[slug]/opengraph-image.tsx`
+next to the post page, load the post, and return
+`titleCard({ label: "Blog", title: post.title, byline: post.author })`.
+
 ## Local setup
 
 ```bash
