@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { PODCAST_CATEGORIES, PODCAST_COUNT } from "@/lib/podcasts";
 import { CATEGORIES } from "@/lib/resource-catalog";
 
 export const metadata = { title: "Resources" };
@@ -62,19 +63,20 @@ export default function ResourcesPage() {
 
         <Link
           href="/resources/podcast"
-          className="group card flex flex-col gap-4 border-dashed p-6 transition hover:-translate-y-0.5 hover:border-accent"
+          className="group card flex flex-col gap-4 p-6 transition hover:-translate-y-0.5 hover:border-accent"
         >
           <div className="flex items-center gap-3">
-            <span className="grid h-11 w-11 place-items-center rounded-lg border border-line text-lg" aria-hidden>🎙</span>
+            <span className="grid h-11 w-11 place-items-center rounded-lg gold-brushed text-lg" aria-hidden>🎙</span>
             <div>
-              <h2 className="text-lg font-bold group-hover:text-accent-strong">Podcast</h2>
-              <p className="text-xs text-muted">Coming soon</p>
+              <h2 className="text-lg font-bold group-hover:text-accent-strong">Podcasts</h2>
+              <p className="text-xs text-muted">{PODCAST_COUNT} shows</p>
             </div>
           </div>
           <p className="text-sm text-muted">
-            Conversations with Black founders, engineers and researchers. Episodes land here once we go on air.
+            Shows by and for Black scientists, engineers, technologists and founders. Now listed:{" "}
+            {PODCAST_CATEGORIES.map((c) => c.title).join(", ")}.
           </p>
-          <span className="mt-auto text-sm font-medium text-accent">Take a look →</span>
+          <span className="mt-auto text-sm font-medium text-accent">Browse the shows →</span>
         </Link>
 
         <Link

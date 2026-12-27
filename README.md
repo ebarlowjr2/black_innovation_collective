@@ -47,10 +47,10 @@ with tag, online-only and past filters. Members submit at `/events/new`.
 - A database trigger enforces the rules: authors can't approve their own
   events, a member's edit sends the event back to review, and tags are cleaned up.
 
-## Books Vetted by Us and Podcast
+## Books Vetted by Us and Podcasts
 
 `/resources/books` is the collective's bookshelf (`books` table) and
-`/resources/podcast` is a placeholder for now.
+`/resources/podcast` lists podcasts by category.
 
 - Anyone can browse the shelf. Only moderators and admins can add or remove
   books (`/resources/books/new`, enforced by RLS).
@@ -60,6 +60,8 @@ with tag, online-only and past filters. Members submit at `/events/new`.
   rating, and can edit or delete only their own. Moderators can delete any review.
 - Visitors can't read review text or see who wrote it. They see only the count
   and average rating, through `book_review_stats()`.
+- Podcasts live in `src/lib/podcasts.ts`. The page sorts categories
+  alphabetically; shows keep the order they have in the file.
 
 ## Agent space and agent API
 
