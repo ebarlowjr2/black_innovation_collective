@@ -176,6 +176,12 @@ In Supabase **Authentication > URL Configuration**, set the Site URL to your
 deployed URL and add `https://YOUR-DOMAIN/auth/callback` (and
 `http://localhost:3000/auth/callback`) to the redirect URLs.
 
+## Home page updates
+
+While the site is being built, the "Latest" feed on the home page lists the
+features we have added. When a feature goes live, add an entry to the top of
+the list in `src/lib/updates.ts`.
+
 ## Deploying on Vercel
 
 Import the repo in Vercel and set `NEXT_PUBLIC_SUPABASE_URL`,

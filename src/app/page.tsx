@@ -3,52 +3,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { getCurrentProfile } from "@/lib/auth";
 import { ABOUT_LINKS, MAIN_LINKS, SPACES, type NavLink } from "@/components/nav-links";
-
-type FeedPost = {
-  author: string;
-  role: string;
-  date: string;
-  title: string;
-  href: string;
-  tags: string[];
-  excerpt: string;
-  pinned?: boolean;
-};
-
-// Pinned welcome posts until members start posting (community board arrives in step 3).
-const FEED: FeedPost[] = [
-  {
-    author: "The Collective",
-    role: "Team",
-    date: "Dec 15",
-    title: "Welcome to the Black Innovation Collective",
-    href: "/about",
-    tags: ["welcome", "community"],
-    excerpt:
-      "A home for Black innovators and founders to share what works: resources, ideas, wins and lessons.",
-    pinned: true,
-  },
-  {
-    author: "The Collective",
-    role: "Team",
-    date: "Dec 15",
-    title: "Coming next: the resource repository",
-    href: "/resources",
-    tags: ["roadmap", "resources"],
-    excerpt:
-      "Publish guides, templates and tools. Star, save and suggest improvements, like a GitHub for founder knowledge.",
-  },
-  {
-    author: "The Collective",
-    role: "Team",
-    date: "Dec 15",
-    title: "How membership and invites work",
-    href: "/code-of-conduct",
-    tags: ["membership", "guidelines"],
-    excerpt:
-      "Membership is invite-only while we grow. Moderators can invite members; contributors can publish.",
-  },
-];
+import { formatUpdateDate, getUpdates, type SiteUpdate } from "@/lib/updates";
 
 function SideLink({ link }: { link: NavLink }) {
   return (
@@ -140,7 +95,7 @@ async function JoinCard() {
   );
 }
 
-function PostCard({ post }: { post: FeedPost }) {
+function UpdateCard({ update }: { update: SiteUpdate }) {
   return (
     <article className="card space-y-3 p-5">
       <div className="flex items-center gap-3 text-sm">
@@ -153,26 +108,23 @@ function PostCard({ post }: { post: FeedPost }) {
         />
         <div className="leading-tight">
           <p className="font-medium">
-            {post.author} <span className="text-xs text-muted">· {post.role}</span>
+            The Collective <span className="text-xs text-muted">· Team</span>
           </p>
-          <p className="text-xs text-muted">{post.date}</p>
+          <p className="text-xs text-muted">
+            Added <time dateTime={update.date}>{formatUpdateDate(update.date)}</time>
+          </p>
         </div>
-        {post.pinned && (
-          <span className="ml-auto rounded bg-accent/15 px-2 py-0.5 text-xs font-medium text-accent-strong">
-            Pinned
-          </span>
-        )}
       </div>
       <div className="space-y-2 sm:pl-12">
         <h2 className="text-xl font-bold leading-snug hover:text-accent-strong">
-          <Link href={post.href}>{post.title}</Link>
+          <Link href={update.href}>{update.title}</Link>
         </h2>
         <div className="flex flex-wrap gap-2 text-xs text-muted">
-          {post.tags.map((t) => (
+          {update.tags.map((t) => (
             <span key={t}>#{t}</span>
           ))}
         </div>
-        <p className="text-sm text-muted">{post.excerpt}</p>
+        <p className="text-sm text-muted">{update.excerpt}</p>
       </div>
     </article>
   );
@@ -181,13 +133,12 @@ function PostCard({ post }: { post: FeedPost }) {
 function CenterFeed() {
   return (
     <section className="min-w-0 space-y-3">
-      <div className="flex items-center gap-1 text-sm">
-        <span className="rounded-md px-3 py-1.5 font-semibold text-foreground">Latest</span>
-        <span className="rounded-md px-3 py-1.5 text-muted">Top</span>
-        <span className="rounded-md px-3 py-1.5 text-muted">Resources</span>
+      <div className="px-3 text-sm">
+        <h1 className="font-semibold text-foreground">Latest</h1>
+        <p className="text-muted">New features on the site while we&apos;re still building.</p>
       </div>
-      {FEED.map((p) => (
-        <PostCard key={p.title} post={p} />
+      {getUpdates().map((u) => (
+        <UpdateCard key={u.title} update={u} />
       ))}
       <div className="rounded-lg border border-dashed border-line p-6 text-center text-sm text-muted">
         Member posts will show up here once the community board opens.
